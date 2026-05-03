@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-bg-app: #F0F4F2;
+  --color-ink: #064E3B;
+  --color-emerald-deep: #10B981;
+  --color-emerald-soft: #ECFDF5;
+  --color-saffron: #F59E0B;
+  --color-saffron-soft: #FFFBEB;
+  --color-crimson: #EF4444;
+  --color-border-subtle: #E2E8F0;
+  --color-text-slate: #64748B;
+}
+
+body {
+  @apply bg-bg-app text-ink transition-colors duration-300 font-sans;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400;
+}
+
+.card {
+  @apply bg-white p-6 rounded-[24px] border border-border-subtle flex flex-col shadow-none transition-all;
+}
+
+.card-title {
+  @apply text-[12px] uppercase tracking-wider text-text-slate font-bold mb-4;
+}
+
+.btn-pill {
+  @apply px-4 py-2 rounded-full text-[13px] font-semibold bg-white border border-border-subtle cursor-pointer transition-all flex items-center gap-2 hover:bg-slate-50;
+}
+
+.btn-pill.active {
+  @apply bg-emerald-deep text-white border-emerald-deep;
+}
+
+.btn-primary {
+  @apply bg-emerald-deep hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-medium transition-all active:scale-95 flex items-center justify-center gap-2;
+}
+
+.btn-secondary {
+  @apply bg-slate-100 hover:bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-medium transition-all active:scale-95 flex items-center justify-center gap-2;
+}
+
+/* Low Bandwidth Utility */
+.hide-bandwidth {
+  display: none !important;
+}
+
+/* Bento Layout Helpers */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student academic and attendance data",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Student full name" },
+        "class": { "type": "string", "description": "Class/Section" },
+        "attendance": { "type": "number", "description": "Attendance percentage" },
+        "scores": {
+          "type": "object",
+          "properties": {
+            "math": { "type": "number" },
+            "science": { "type": "number" },
+            "english": { "type": "number" },
+            "social": { "type": "number" }
+          },
+          "required": ["math", "science", "english", "social"]
+        },
+        "dailyGoal": { "type": "string", "description": "Current goal" },
+        "badges": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "class", "attendance", "scores", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Collection of all students in the system"
+    }
+  }
+}

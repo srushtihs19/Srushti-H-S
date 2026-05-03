@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation helper for Student
+    function isValidStudent(data) {
+      return data.keys().hasAll(['name', 'class', 'attendance', 'scores', 'createdAt', 'updatedAt']) 
+        && data.keys().size() >= 6
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 100
+        && data.class is string && data.class.size() <= 20
+        && data.attendance is number && data.attendance >= 0 && data.attendance <= 100
+        && data.scores is map
+        && data.scores.math is number && data.scores.math >= 0 && data.scores.math <= 100
+        && data.scores.science is number && data.scores.science >= 0 && data.scores.science <= 100
+        && data.scores.english is number && data.scores.english >= 0 && data.scores.english <= 100
+        && data.scores.social is number && data.scores.social >= 0 && data.scores.social <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /students/{studentId} {
+      allow list: if isSignedIn();
+      allow get: if isSignedIn();
+      
+      allow create: if isSignedIn() 
+        && isValidId(studentId)
+        && isValidStudent(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(studentId)
+        && isValidStudent(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+        
+      allow delete: if isSignedIn(); // Basic protection: only signed in users can delete
+    }
+  }
+}
